@@ -50,6 +50,12 @@ Server (`server/.env`):
 Client (`client/.env`, optional):
 - `VITE_API_URL` — API base URL, default http://localhost:5000/api
 
+## Deploy to Render + MongoDB Atlas
+The repo includes a `render.yaml` Blueprint that deploys a single Render web service: Express serves the API at `/api` and the built React app from `client/dist`, so no CORS setup is needed.
+1. Create a free MongoDB Atlas cluster, a database user, and allow network access from `0.0.0.0/0`. Copy the connection string (include a database name, e.g. `/velora`).
+2. In Render, choose **New > Blueprint**, select this repository, and enter `MONGO_URI` when prompted. `JWT_SECRET` is generated automatically.
+3. Optionally seed showcase data once from your machine: `cd server && MONGO_URI="<atlas uri>" npm run seed`. Change the demo passwords afterwards.
+
 ## API overview
 - `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
 - `GET /api/products`, `GET /api/products/:id`, admin CRUD at `/api/products`
